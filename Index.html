@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="BLACKRIDGE LEGACY — the stories, legends, documentaries and championships of Blackridge FC. VIRTUS PER UNITATEM.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="BLACKRIDGE LEGACY">
+<meta property="og:description" content="The stories of Blackridge FC — VIRTUS PER UNITATEM.">
+<meta property="og:type" content="website">
+
+<title>BLACKRIDGE LEGACY</title>
+<style>
+:root{
+  --bg:#f7f5ef; --surface:#fffefa; --surface-2:#efede5; --text:#171717;
+  --muted:#6d6a61; --gold:#b58a35; --gold-2:#d5b66d; --line:rgba(35,30,20,.13);
+  --shadow:0 18px 50px rgba(35,30,20,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;transition:background .25s,color .25s}
+body.dark{
+  --bg:#101010; --surface:#191919; --surface-2:#242424; --text:#f4f1e9;
+  --muted:#aaa59a; --gold:#d8b45d; --gold-2:#efd58f; --line:rgba(255,255,255,.13);
+  --shadow:0 18px 50px rgba(0,0,0,.28);
+}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.shell{width:min(1120px,calc(100% - 36px));margin:auto}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.crest{width:48px;height:54px;border:1.5px solid var(--gold);clip-path:polygon(8% 0,92% 0,88% 72%,50% 100%,12% 72%);display:grid;place-items:center;color:var(--gold);font-size:20px;font-weight:900;flex:none}
+.brand-name{font-family:Georgia,serif;font-weight:800;letter-spacing:2px;font-size:clamp(17px,3vw,25px);direction:ltr}
+.brand-tag{font-size:9px;letter-spacing:2.1px;color:var(--gold);margin-top:5px;direction:ltr}
+.actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 13px;font-size:12px}
+.pill:hover,.tab:hover{border-color:var(--gold)}
+.hero{padding:64px 0 42px;text-align:center}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold;direction:ltr}
+h1{font-family:Georgia,serif;direction:ltr;font-size:clamp(34px,7vw,66px);letter-spacing:2px;margin:14px 0 10px}
+.hero-fa{color:var(--muted);font-size:14px}
+.motto{margin:19px auto 0;color:var(--gold);font-family:Georgia,serif;letter-spacing:2px;font-size:13px;direction:ltr}
+.nav{display:flex;justify-content:center;gap:10px;margin:18px 0 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);border-radius:999px;padding:10px 20px;background:var(--surface);color:var(--text);font-weight:700;font-size:13px}
+.tab.active{background:var(--gold);border-color:var(--gold);color:#17130a}
+main{padding:10px 0 70px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:24px 0 18px}
+.section-head h2{margin:0;font-size:22px}
+.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.seasons{display:flex;gap:8px;flex-wrap:wrap}
+.season{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--surface);color:var(--text);font-size:12px}
+.season.active{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.art{height:170px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#25231e,#080808);color:#fff}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(213,182,109,.34),transparent 48%),linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+.art .number{position:relative;font-family:Georgia,serif;font-size:75px;color:rgba(239,213,143,.85);font-weight:bold;direction:ltr}
+.art .art-label{position:absolute;bottom:15px;right:17px;left:17px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:#f5e8c7;direction:ltr}
+.card-body{padding:17px}
+.kicker{font-size:10px;color:var(--gold);font-weight:bold;letter-spacing:1.5px;direction:ltr}
+.card h3{margin:9px 0 7px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.read{border:0;background:transparent;color:var(--gold);font-weight:bold;padding:5px 0}
+.arrow{font-size:20px;color:var(--gold)}
+.detail{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);box-shadow:var(--shadow)}
+.detail.show{display:block}
+.back{border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text);padding:9px 14px;margin-bottom:22px}
+.detail h2{font-size:clamp(25px,4vw,38px);margin:8px 0}
+.detail .subtitle{color:var(--gold);font-size:13px;margin-bottom:24px}
+.story{font-size:15px;line-height:2.2;white-space:normal}
+.story p{margin:0 0 17px}
+.quote{border-right:3px solid var(--gold);padding:12px 17px;margin:22px 0;background:var(--surface-2);font-size:16px;line-height:2}
+body[dir="ltr"] .quote{border-right:0;border-left:3px solid var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+.stat{background:var(--surface-2);border-radius:12px;padding:13px;text-align:center}
+.stat b{display:block;color:var(--gold);font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+.player-card .art{height:125px}.player-card .art .number{font-size:58px}.player-card h3{font-size:18px}.profile-meta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.tag{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:35px;text-align:center;color:var(--muted);line-height:2}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;color:var(--muted);font-size:11px}
+footer strong{display:block;color:var(--gold);font-family:Georgia,serif;letter-spacing:2px;margin-bottom:8px;direction:ltr}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .shell{width:min(100% - 24px,560px)}
+ .hero{padding:45px 0 30px}
+ .grid{grid-template-columns:1fr}
+ .art{height:150px}
+ .section-head{align-items:start;flex-direction:column}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .brand-tag{letter-spacing:1px}
+}
+
+/* Special documentary treatments */
+.memorial-card .art{background:linear-gradient(135deg,#171717,#050505);border-bottom:1px solid rgba(213,182,109,.45)}
+.memorial-card .art .number{font-family:"Times New Roman",Georgia,serif;font-size:88px;letter-spacing:1px;color:#e3c477;text-shadow:0 0 24px rgba(227,196,119,.28)}
+.memorial-card .card-body{background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+.memorial-kicker{color:#b99a55;letter-spacing:2px;font-size:10px;font-weight:bold}
+.memorial-number{font-family:"Times New Roman",Georgia,serif;font-size:clamp(92px,18vw,150px);line-height:1;color:#c9a45c;text-align:center;margin:8px auto 16px;text-shadow:0 0 30px rgba(201,164,92,.22);direction:ltr}
+.memorial-note{text-align:center;color:var(--gold);font-size:11px;letter-spacing:2px;margin:0 auto 24px;direction:ltr}
+.memorial-story{border-top:1px solid var(--line);padding-top:24px}
+.finale-banner{margin:22px 0;padding:24px 18px;border:1px solid var(--gold);border-radius:16px;text-align:center;background:linear-gradient(135deg,var(--surface-2),var(--surface))}
+.finale-banner strong{display:block;color:var(--gold);font-family:Georgia,serif;letter-spacing:2px;font-size:clamp(16px,3vw,23px);direction:ltr}
+.finale-banner span{display:block;margin-top:8px;color:var(--muted);font-size:11px}
+@media(max-width:650px){.memorial-card .art .number{font-size:78px}}
+
+
+/* Native story pages: work in mobile HTML viewers even when JavaScript is unavailable */
+.static-story{display:none;margin-top:24px;padding:clamp(18px,4vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.static-story:target{display:block}
+.static-story .back{display:inline-block;margin-bottom:20px;text-decoration:none}
+.static-story .story{font-size:15px;line-height:2.2}
+.static-en{display:none}
+html[lang="en"] .static-fa{display:none}
+html[lang="en"] .static-en{display:block}
+.static-story:target{scroll-margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell topbar">
+  <div class="brand">
+   <div class="crest">✦</div>
+   <div><div class="brand-name">BLACKRIDGE</div><div class="brand-tag">LEGACY • VIRTUS PER UNITATEM</div></div>
+  </div>
+  <div class="actions">
+   <button class="pill" id="langBtn" aria-label="Change language">EN</button>
+   <button class="pill" id="themeBtn" aria-label="Change color theme">◐ <span id="themeLabel">حالت تیره</span></button>
+  </div>
+ </div>
+</header>
+<div class="shell">
+ <section class="hero">
+  <div class="eyebrow" data-fa="داستان‌های اسطوره‌ها" data-en="THE STORIES OF LEGENDS">داستان‌های اسطوره‌ها</div>
+  <h1>BLACKRIDGE LEGACY</h1>
+  <div class="hero-fa" data-fa="روایت ستاره‌ها؛ ماندگار در تاریخ فوتبال" data-en="Stories of the stars, told for generations">روایت ستاره‌ها؛ ماندگار در تاریخ فوتبال</div>
+  <div class="motto">VIRTUS PER UNITATEM</div>
+  <nav class="nav">
+   <button class="tab active" data-view="docs" data-fa="مستندها" data-en="DOCUMENTARIES">مستندها</button>
+   <button class="tab" data-view="legends" data-fa="اسطوره‌ها" data-en="LEGENDS">اسطوره‌ها</button>
+   <button class="tab" data-view="championships" data-fa="قهرمانی‌ها" data-en="CHAMPIONSHIPS">قهرمانی‌ها</button>
+  </nav>
+ </section>
+ <main>
+  <section id="docsView">
+   <div class="section-head">
+    <div><h2 data-fa="مستندها" data-en="Documentaries">مستندها</h2><p data-fa="۱۰ قسمت فصل اول؛ روایت ستاره‌ها و تاریخ بلک‌ریج" data-en="10 episodes from Season One — the stories and legacy of Blackridge">قسمت‌های فصل اول؛ روایت کامل ستاره‌های بلک‌ریج</p></div>
+    <div class="kicker">SEASON ONE</div>
+   </div>
+   <div id="season1" class="grid">
+    <article class="card">
+     <div class="art"><div class="number">10</div><div class="art-label"><span>EPISODE 01</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت اول" data-en="EPISODE 01">قسمت اول</div><h3 data-fa="از آرزو تا ستاره" data-en="From Dream to Stardom">از آرزو تا ستاره</h3><p data-fa="داستان امیرعلی کلانتری؛ از یک فرصت ده‌دقیقه‌ای تا تبدیل شدن به ستاره بلک‌ریج." data-en="The story of Amirali Kalantari: from a ten-minute chance to becoming a Blackridge star.">داستان امیرعلی کلانتری؛ از یک فرصت ده‌دقیقه‌ای تا تبدیل شدن به ستاره بلک‌ریج.</p><div class="card-foot"><button class="read" data-open="ep1" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">01</div><div class="art-label"><span>EPISODE 02</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت دوم" data-en="EPISODE 02">قسمت دوم</div><h3 data-fa="عشق و پیروزی" data-en="Love and Victory">عشق و پیروزی</h3><p data-fa="داستان عباس نیکمنش؛ مرد شماره یک و نگهبان رؤیای بلک‌ریج." data-en="The story of Abbas Nikmanesh: the number one and guardian of Blackridge's dream.">داستان عباس نیکمنش؛ مرد شماره یک و نگهبان رؤیای بلک‌ریج.</p><div class="card-foot"><button class="read" data-open="ep2" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">04</div><div class="art-label"><span>EPISODE 03</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت سوم" data-en="EPISODE 03">قسمت سوم</div><h3 data-fa="ریسک و خطر" data-en="Risk and Danger">ریسک و خطر</h3><p data-fa="داستان مانی بیژنی؛ مدافعی که خطر می‌کرد، اما اشتباه نه." data-en="The story of Mani Bijeni — a defender who took risks, but rarely made mistakes.">داستان مانی بیژنی؛ مدافعی که خطر می‌کرد، اما اشتباه نه.</p><div class="card-foot"><button class="read" data-open="ep3" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">03</div><div class="art-label"><span>EPISODE 04</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت چهارم" data-en="EPISODE 04">قسمت چهارم</div><h3 data-fa="زوج میانی قدرت" data-en="The Powerful Defensive Pair">زوج میانی قدرت</h3><p data-fa="داستان حسین حسینی؛ شماره ۳ و یکی از ستون‌های خط دفاع بلک‌ریج." data-en="The story of Hossein Hosseini — Blackridge’s number 3 and a pillar of its defence.">داستان همکاری حسین حسینی و مانی بیژنی؛ دیواری در قلب خط دفاع.</p><div class="card-foot"><button class="read" data-open="ep4" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+
+    <article class="card">
+     <div class="art"><div class="number">09</div><div class="art-label"><span>EPISODE 05</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت پنجم" data-en="EPISODE 05">قسمت پنجم</div><h3 data-fa="فراتر از انتظار" data-en="Beyond Expectations">فراتر از انتظار</h3><p data-fa="داستان سوران امینی‌فر؛ از دفاع چپ تا مهاجم شماره ۹ بلک‌ریج." data-en="The story of Souran Amini-Far — from left-back to Blackridge's number 9.">داستان سوران امینی‌فر؛ از دفاع چپ تا مهاجم شماره ۹ بلک‌ریج.</p><div class="card-foot"><button class="read" data-open="ep5" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">08</div><div class="art-label"><span>EPISODE 06</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت ششم" data-en="EPISODE 06">قسمت ششم</div><h3 data-fa="از سایه تا افتخار" data-en="From Shadows to Glory">از سایه تا افتخار</h3><p data-fa="داستان امیر ثاقب (امیرو)؛ اولین بازیکن بلک‌ریج و مهندس خط میانی." data-en="The story of Amir Saqeb (Amiro), Blackridge's first player and midfield engineer.">داستان امیر ثاقب (امیرو)؛ اولین بازیکن بلک‌ریج و مهندس خط میانی.</p><div class="card-foot"><button class="read" data-open="ep6" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">06</div><div class="art-label"><span>EPISODE 07</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت هفتم" data-en="EPISODE 07">قسمت هفتم</div><h3 data-fa="محمد، کدام محمد؟" data-en="Mohammad, Which Mohammad?">محمد، کدام محمد؟</h3><p data-fa="داستان محمد چمن‌آرا؛ بازیکنی همه‌فن‌حریف و حاضر در تمام نقاط زمین." data-en="The story of Mohammad Chaman Ara — an all-round player across the pitch.">داستان محمد چمن‌آرا؛ بازیکنی همه‌فن‌حریف و حاضر در تمام نقاط زمین.</p><div class="card-foot"><button class="read" data-open="ep7" data-fa="مشاهده داستان ←" data-en="READ STORY →">مشاهده داستان ←</button><span class="arrow">✦</span></div></div>
+    </article>
+
+    <article class="card">
+     <div class="art"><div class="number">11</div><div class="art-label"><span>EPISODE 08</span><span>BLACKRIDGE LEGACY</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت هشتم" data-en="EPISODE 08">قسمت هشتم</div><h3 data-fa="دقیقه‌ی آخر" data-en="The Last Minute">دقیقه‌ی آخر</h3><p data-fa="داستان امیرحسین شعبانی‌زاده؛ وینگر راستی که از یک فرصت کوتاه، تاریخ ساخت." data-en="The story of Amirhossein Shabanizadeh — a right winger who made history from a brief chance.">داستان امیرحسین شعبانی‌زاده؛ وینگر راستی که از یک فرصت کوتاه، تاریخ ساخت.</p><div class="card-foot"><a class="read" href="#static-ep8">مشاهده داستان ←</a><span class="arrow">✦</span></div></div>
+    </article>
+    <article class="card memorial-card">
+     <div class="art"><div class="number">𝟟</div><div class="art-label"><span>EPISODE 09</span><span>IN MEMORY</span></div></div>
+     <div class="card-body"><div class="memorial-kicker" data-fa="یادبود ویژه • شماره ۷ سابق" data-en="SPECIAL TRIBUTE • FORMER NO. 7">یادبود ویژه • شماره ۷ سابق</div><h3 data-fa="ستاره‌ی خاموش" data-en="The Silent Star">ستاره‌ی خاموش</h3><p data-fa="روایت یاد و خاطره‌ی محمد «دکتر»؛ شماره هفتی که جایگاهش در تاریخ بلک‌ریج محفوظ است." data-en="A tribute to Mohammad “Doctor” — the number seven whose place in Blackridge history remains.">روایت یاد و خاطره‌ی محمد «دکتر»؛ شماره هفتی که جایگاهش در تاریخ بلک‌ریج محفوظ است.</p><div class="card-foot"><a class="read" href="#static-ep9">مشاهده یادبود ←</a><span class="arrow">🕊</span></div></div>
+    </article>
+    <article class="card">
+     <div class="art"><div class="number">17</div><div class="art-label"><span>EPISODE 10</span><span>SEASON FINALE</span></div></div>
+     <div class="card-body"><div class="kicker" data-fa="قسمت دهم • پایان فصل اول" data-en="EPISODE 10 • SEASON ONE FINALE">قسمت دهم • پایان فصل اول</div><h3 data-fa="اعتماد؛ قدرت؛ وفاداری" data-en="Trust; Power; Loyalty">اعتماد؛ قدرت؛ وفاداری</h3><p data-fa="داستان پرهام چمن‌آرا؛ پرنس خوشتیپ و نماد شماره ۱۷ بلک‌ریج." data-en="The story of Parham Chaman Ara — Handsome Prince and the symbol of Blackridge’s number 17.">داستان پرهام چمن‌آرا؛ پرنس خوشتیپ و نماد شماره ۱۷ بلک‌ریج.</p><div class="card-foot"><a class="read" href="#static-ep10">مشاهده قسمت پایانی ←</a><span class="arrow">✦</span></div></div>
+    </article>
+   </div>
+   <div class="static-story-pages">
+<article class="static-story" id="static-ep8">
+      <a class="back" href="#season1">→ بازگشت به مستندها</a>
+      <div class="static-fa"><div class="kicker">فصل اول • قسمت هشتم</div><h2>دقیقه‌ی آخر</h2><div class="subtitle">داستان امیرحسین شعبانی‌زاده • شماره فعلی ۱۱</div><div class="story">
+   <p>او بازیکنی بود که از کودکی عاشق فوتبال بود؛ در مدرسه و در کوچه‌ها بازی می‌کرد، تا اینکه روزی خانواده‌اش او را در آکادمی بلک‌ریج ثبت‌نام کردند. استعداد خوب و فوق‌العاده‌اش خیلی زود دیده شد و تنها طی دو ماه به تیم اصلی پیوست.</p>
+   <p>در نخستین بازی‌اش برای تیم، در دقیقه ۲۳ به‌عنوان بازیکن تعویضی و با شماره ۱۹ وارد زمین شد. عملکردش در ابتدا متوسط بود؛ اما لحظه‌ی مهم هنوز از راه نرسیده بود.</p>
+   <p>در دقیقه ۶۷، توپ زیر پای امیرحسین آمد. موقعیت گل داشت، اما تصمیم گرفت کار دیگری انجام دهد: پاس داد و اولین پاس گلش را ثبت کرد.</p>
+   <p>چند دقیقه بعد، دوباره صاحب توپ شد. این بار توپ را از گوشه‌ی محوطه‌ی ۹ قدم به سمت سه‌کنج دروازه‌ی حریف فرستاد.</p>
+   <p><b>اولین شوت؛ اولین گل.</b></p>
+   <p>گلی که به یکی از زیباترین گل‌های تاریخ باشگاه تبدیل شد.</p>
+   <p>امیرحسین که در پست وینگر راست بازی می‌کند، اکنون شش سال است که در بلک‌ریج حضور دارد. شماره ۱۹، شماره‌ای بود که در نخستین بازی‌اش پوشید؛ شماره فعلی او در تیم ۱۱ است.</p>
+   <p>کارلو آنچلوتی درباره‌ی او می‌گوید:</p>
+   <div class="quote">«من به‌عنوان سرمربی این تیم عاشق این بازیکن بودم. چرا؟ چون استعداد عجیبی داشت و هنوز کسی روی دست این استعداد نیامده. امیرحسین هر وقت به‌عنوان بازیکن تعویضی وارد زمین شد، موفق به زدن گل شد. می‌توانم بگویم ما خیلی از بردهایمان را مدیون او هستیم.»</div>
+   <p><b>از کوچه تا گل‌های تعویضی؛ امیرحسین شعبانی‌زاده.</b></p>
+  </div></div>
+      <div class="static-en"><div class="kicker">SEASON ONE • EPISODE 08</div><h2>The Last Minute</h2><div class="subtitle">The story of Amirhossein Shabanizadeh • Current number 11</div><div class="story">
+   <p>He was a player who had loved football since childhood, playing at school and in the streets. One day, his family enrolled him in the Blackridge Academy. His remarkable talent was noticed quickly, and within just two months he had joined the first team.</p>
+   <p>In his first match for the team, he came on as a substitute in the 23rd minute, wearing number 19. His performance was average at first, but the important moment was still to come.</p>
+   <p>In the 67th minute, the ball came to Amirhossein. He had a chance to shoot, but chose another option: he passed the ball and recorded his first assist.</p>
+   <p>Only a few minutes later, he received the ball again. This time, from the corner of the nine-yard area, he sent it into the far top corner of the opponents’ goal.</p>
+   <p><b>His first shot; his first goal.</b></p>
+   <p>It became one of the most beautiful goals in the club’s history.</p>
+   <p>Amirhossein, who plays as a right winger, has now been at Blackridge for six years. Number 19 was the shirt he wore in his first appearance; his current number is 11.</p>
+   <p>Carlo Ancelotti says about him:</p>
+   <div class="quote">“As the manager of this team, I loved this player. Why? Because he had extraordinary talent, and no one has surpassed that talent yet. Whenever Amirhossein came on as a substitute, he managed to score during the game. I can say that we owe many of our victories to him.”</div>
+   <p><b>From the streets to goals off the bench — Amirhossein Shabanizadeh.</b></p>
+  </div></div>
+    </article>
+<article class="static-story" id="static-ep9">
+      <a class="back" href="#season1">→ بازگشت به مستندها</a>
+      <div class="static-fa"><div class="kicker">فصل اول • قسمت نهم</div><div class="memorial-number">𝟟</div><div class="memorial-note">محمد «دکتر» • شماره ۷ سابق بلک‌ریج</div><h2>ستاره‌ی خاموش</h2><div class="subtitle">THE SILENT STAR</div><div class="story memorial-story">
+   <div class="quote">«امروز همه جمع شدیم تا او با آرامش بخوابد؛ آرامشی که سال‌ها می‌خواست و حالا داردش.»</div>
+   <p>محمد دکتر بازیکنی بود که شماره‌ی ۷ با او معنا پیدا کرد. ضربه‌ها، حرکت‌ها، دریبل‌ها و پاس‌هایش؛ همه خاص بودند.</p>
+   <p>محمد بازیکنی بود که عاشق تیمش بود و به آن وفادار ماند. حتی امسال، پیش از آن اتفاق، قرار بود در یک بازی فقط شوت بزند؛ اما نشد...</p>
+   <p><b>هیچ‌وقت نشد.</b></p>
+   <p>محمد دکتر نمادی از یادبود، خاطره و فقدان بود؛ یادآور کسی که همیشه به دنبال بهتر شدن بود.</p>
+   <div class="quote">«باشد آسمانی پاک کنار نام تو، که امشب همه‌ی چشم‌ها به یاد توست.»</div>
+   <p>دکتر، از تو ممنونیم که با بودنت، تیم را جذاب کردی. اما تصادفی که جانت را در تاریخ ۲۹ نوامبر سال ۲۰۲۹ از ما گرفت، بخشیدنی نبود.</p>
+   <p><b>دکتر، روحت شاد و یادت گرامی.</b></p>
+  </div></div>
+      <div class="static-en"><div class="kicker">SEASON ONE • EPISODE 09</div><div class="memorial-number">𝟟</div><div class="memorial-note">MOHAMMAD “DOCTOR” • FORMER BLACKRIDGE NO. 7</div><h2>The Silent Star</h2><div class="subtitle">A TRIBUTE TO NUMBER SEVEN</div><div class="story memorial-story">
+   <div class="quote">“Today, we have all gathered so that he may rest in peace — the peace he had wanted for years, and now has.”</div>
+   <p>Mohammad “Doctor” was the player who gave meaning to the number 7. His shots, movements, dribbles and passes — every one of them was unique.</p>
+   <p>Mohammad loved his team and remained loyal to it. Even this year, before that incident, he was supposed to play a match in which he would only take shots. But it never happened...</p>
+   <p><b>It never happened.</b></p>
+   <p>Mohammad “Doctor” became a symbol of remembrance, memory and loss — a reminder of someone who was always striving to become better.</p>
+   <div class="quote">“May a clear sky rest beside your name, while tonight every eye remembers you.”</div>
+   <p>Doctor, thank you for making the team more special by being part of it. But the accident that took your life on 29 November 2029 is unforgivable.</p>
+   <p><b>Rest in peace, Doctor. Your memory will remain.</b></p>
+  </div></div>
+    </article>
+<article class="static-story" id="static-ep10">
+      <a class="back" href="#season1">→ بازگشت به مستندها</a>
+      <div class="static-fa"><div class="kicker">فصل اول • قسمت دهم • پایان فصل</div><div class="finale-banner"><strong>SEASON ONE FINALE</strong><span>پایان فصل اول BLACKRIDGE LEGACY</span></div><h2>اعتماد؛ قدرت؛ وفاداری</h2><div class="subtitle">داستان پرهام چمن‌آرا • HANDSOME PRINCE • شماره ۱۷</div><div class="story">
+   <p>بازیکنی که افتخارات زیادی برای باشگاه به ارمغان آورد.</p>
+   <p>پرهام چمن‌آرا، ملقب به پرنس خوشتیپ؛ بازیکنی که نماد ارتباط سه مفهوم اعتماد، قدرت و وفاداری بود.</p>
+   <p><b>وفاداری؛</b> وفادار به چیزی که از ابتدا متعلق به او نبود، اما بعدها به بخشی از وجودش تبدیل شد.</p>
+   <p><b>اعتماد؛</b> اعتماد به تمام آن بچه‌هایی که در تیم حضور داشتند.</p>
+   <p><b>ارتباط؛</b> ارتباط با تمام بازیکنان، حتی رقیبانشان.</p>
+   <p><b>قدرت؛</b> نه به معنای زور، ضربه یا دعوا؛ بلکه اقتداری که با آن بازوبند کاپیتانی در زمین داشت.</p>
+   <p>یک کاپیتان واقعی؛ یک رهبر.</p>
+   <p>این اسطوره همیشه می‌گفت: «من عاشق شماره ۱۷ هستم، اما نمی‌دانم چرا.» چون پیش از آن، هیچ آدم خاصی این شماره را نپوشیده بود.</p>
+   <p>تا اینکه روزی به آن پی برد: خودش به نماد شماره ۱۷ تبدیل شده بود.</p>
+   <p>نماد اعتماد.<br>نماد قدرت.<br>نماد کاپیتانی.<br>نماد وفاداری.<br>و نماد شماره ۱۷.</p>
+   <p>از آن روز، شماره ۱۷ نه‌تنها به نام و شماره‌ی یک اسطوره تبدیل شد، بلکه به انتخاب اول او بدل گشت.</p>
+   <div class="quote">«قدرت از همبستگی می‌آید.»<br><b>VIRTUS PER UNITATEM</b></div>
+   <p>او همیشه می‌گوید قدرت از همبستگی می‌آید؛ اما هیچ‌کس هیچ‌وقت ندید که او چگونه تنها با همین جمله، یک امپراتوری ساخت.</p>
+   <p><b>پرهام چمن‌آرا؛ پرنس خوشتیپ؛ شماره ۱۷؛ کاپیتان و نماد اعتماد، قدرت و وفاداری.</b></p>
+  </div></div>
+      <div class="static-en"><div class="kicker">SEASON ONE • EPISODE 10 • SEASON FINALE</div><div class="finale-banner"><strong>SEASON ONE FINALE</strong><span>THE END OF BLACKRIDGE LEGACY — SEASON ONE</span></div><h2>Trust; Power; Loyalty</h2><div class="subtitle">The story of Parham Chaman Ara • HANDSOME PRINCE • Number 17</div><div class="story">
+   <p>A player who brought many honours to the club.</p>
+   <p>Parham Chaman Ara, known as Handsome Prince, was a player who embodied the connection between three ideas: trust, power and loyalty.</p>
+   <p><b>Loyalty;</b> loyalty to something that had not belonged to him at first, but eventually became part of who he was.</p>
+   <p><b>Trust;</b> the trust he placed in all the young players who were part of the team.</p>
+   <p><b>Connection;</b> a connection with every player, even their rivals.</p>
+   <p><b>Power;</b> not power through force, hitting or fighting, but the authority he carried on the pitch with the captain’s armband.</p>
+   <p>A true captain. A leader.</p>
+   <p>This legend always said, “I love number 17, but I don’t know why.” No particularly special person had worn that number before him.</p>
+   <p>Until one day, he understood: he himself had become the symbol of number 17.</p>
+   <p>A symbol of trust.<br>A symbol of power.<br>A symbol of captaincy.<br>A symbol of loyalty.<br>And a symbol of number 17.</p>
+   <p>From that day on, number 17 became not only the name and number of a legend, but also his first choice.</p>
+   <div class="quote"><b>VIRTUS PER UNITATEM</b></div>
+   <p>He always says that strength comes from unity. Yet no one ever saw how, with this very sentence alone, he built an empire.</p>
+   <p><b>Parham Chaman Ara — Handsome Prince — Number 17; captain and symbol of trust, power and loyalty.</b></p>
+  </div></div>
+    </article>
+   </div>
+  </section>
+  <section id="legendsView" class="hidden">
+   <div class="section-head"><div><h2 data-fa="اسطوره‌های بلک‌ریج" data-en="Blackridge Legends">اسطوره‌های بلک‌ریج</h2><p data-fa="فهرست بازیکنان و شماره پیراهن‌های بلک‌ریج" data-en="Blackridge squad and shirt numbers">فهرست بازیکنان و شماره پیراهن‌های بلک‌ریج</p></div></div>
+   <div id="playersGrid" class="grid"></div>
+  </section>
+  <section id="championshipsView" class="hidden">
+  <div class="section-head">
+   <div><h2 data-fa="قهرمانی‌های بلک‌ریج" data-en="Blackridge Championships">قهرمانی‌های بلک‌ریج</h2><p data-fa="افتخارات و جام‌های باشگاه" data-en="The club's honours and trophies">افتخارات و جام‌های باشگاه</p></div>
+   <div class="kicker">CLUB HONOURS</div>
+  </div>
+  <div class="grid">
+   <article class="card championship-card"><div class="art"><div class="number">🏆 3</div><div class="art-label"><span>UEFA</span><span>CHAMPIONS</span></div></div><div class="card-body"><div class="kicker">EUROPE</div><h3 data-fa="لیگ قهرمانان اروپا" data-en="UEFA Champions League">لیگ قهرمانان اروپا</h3><p data-fa="۳ قهرمانی" data-en="3 titles">۳ قهرمانی</p></div></article>
+   <article class="card championship-card"><div class="art"><div class="number">🏆 4</div><div class="art-label"><span>SPAIN</span><span>LEAGUE</span></div></div><div class="card-body"><div class="kicker">SPAIN</div><h3 data-fa="لالیگا" data-en="La Liga">لالیگا</h3><p data-fa="۴ قهرمانی" data-en="4 titles">۴ قهرمانی</p></div></article>
+   <article class="card championship-card"><div class="art"><div class="number">🏆 5</div><div class="art-label"><span>SPAIN</span><span>CUP</span></div></div><div class="card-body"><div class="kicker">SPAIN</div><h3 data-fa="کوپا دل ری" data-en="Copa del Rey">کوپا دل ری</h3><p data-fa="۵ قهرمانی" data-en="5 titles">۵ قهرمانی</p></div></article>
+   <article class="card championship-card"><div class="art"><div class="number">🏆 2</div><div class="art-label"><span>SPAIN</span><span>SUPER CUP</span></div></div><div class="card-body"><div class="kicker">SPAIN</div><h3 data-fa="سوپرکاپ لیگ اسپانیا" data-en="Spanish Super Cup">سوپرکاپ لیگ اسپانیا</h3><p data-fa="۲ قهرمانی" data-en="2 titles">۲ قهرمانی</p></div></article>
+   <article class="card championship-card"><div class="art"><div class="number">🏆 1</div><div class="art-label"><span>WORLD</span><span>CHAMPIONS</span></div></div><div class="card-body"><div class="kicker">GLOBAL</div><h3 data-fa="جام باشگاه‌های جهان" data-en="FIFA Club World Cup">جام باشگاه‌های جهان</h3><p data-fa="۱ قهرمانی" data-en="1 title">۱ قهرمانی</p></div></article>
+  </div>
+ </section>
+ <section id="detailView" class="detail">
+   <button class="back" id="backBtn" data-fa="→ بازگشت" data-en="← Back">→ بازگشت</button>
+   <div id="detailContent"></div>
+  </section>
+ </main>
+</div>
+<footer><div class="shell"><strong>BLACKRIDGE LEGACY</strong>VIRTUS PER UNITATEM</div></footer>
+<script>
+const stories={
+ ep1:{
+  fa:`<div class="kicker">فصل اول • قسمت اول</div><h2>از آرزو تا ستاره</h2><div class="subtitle">داستان امیرعلی کلانتری</div>
+  <div class="story">
+   <p>«از همان روز اول می‌گفتم؛ بازیکنی که برای یک باشگاه ساخته شده باشد، بالاخره روزی در همان تیم قرار خواهد گرفت.»</p>
+   <p>وقتی بلک‌ریج به دنبال تقویت تیمش بود، مدیران باشگاه درباره خرید امیرعلی کلانتری تردید داشتند. در نهایت، پرهام چمن‌آرا رأی موافق خود را صادر کرد و باشگاه تصمیم گرفت او را به خدمت بگیرد.</p>
+   <p>اما شروع مسیر آسان نبود. مربی در تمرینات فرصت چندانی به او نمی‌داد و امیرعلی مجبور بود به‌تنهایی تمرین کند. پس از مدت‌ها انتظار، سرانجام فرصتی کوتاه به دست آورد: فقط ده دقیقه، در حالی که بلک‌ریج با نتیجه ۳ بر ۲ عقب بود.</p>
+   <p>او از همان فرصت استفاده کرد و دو گل به ثمر رساند؛ در کنار دو شوت موفق، هشت پاس کلیدی و نه توپ‌گیری موفق. ده دقیقه کافی بود تا نگاه‌ها تغییر کند.</p>
+   <div class="stats"><div class="stat"><b>2</b><span>گل</span></div><div class="stat"><b>8</b><span>پاس کلیدی</span></div><div class="stat"><b>9</b><span>توپ‌گیری موفق</span></div><div class="stat"><b>10′</b><span>فرصت نخست</span></div></div>
+   <p>او نخستین بازیکنی بود که پیراهن شماره ۱۴ بلک‌ریج را پوشید. با وجود تردیدهایی که درباره سابقه‌اش در لیگ‌های دسته‌پایین ایران وجود داشت، باشگاه می‌خواست او را به تیم اول خود در لیگ دسته اول اسپانیا بیاورد.</p>
+   <p>در نخستین بازی‌اش نمایشی درخشان ارائه داد و از آن روز به یکی از مهره‌های اصلی کارلو آنچلوتی، سرمربی بلک‌ریج، تبدیل شد. او به پاسور کلیدی تیم و بازیکنی بدل شد که می‌توانست از پشت محوطه و حتی از فاصله‌های دور گل‌زنی کند.</p>
+   <p>شوت‌های قدرتمندش یادآور ضربات دوربرد کریستیانو رونالدو بود. با گذشت زمان، پیراهن شماره ۱۰ باشگاه و تیم ملی به او رسید؛ شماره‌ای که ابتدا باور داشت شایستگی پوشیدنش را ندارد، اما سرانجام آن را بر تن کرد.</p>
+   <p>قهرمانی‌های پیاپی در لیگ قهرمانان اروپا و حضور در جام جهانی، بخشی از مسیر پرافتخار او شدند. امیرعلی کلانتری از بازیکنی که کمتر کسی به او اعتماد داشت، به یکی از اسطوره‌های بلک‌ریج تبدیل شد.</p>
+   <div class="quote">«بعضی بازیکنان برای پیروزی بازی می‌کنند؛ بعضی‌ها برای ساختن تاریخ.»</div>
+   <p><b>امیرعلی کلانتری؛ اسطوره‌ای که بلک‌ریج فراموش نخواهد کرد.</b></p></div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 01</div><h2>From Dream to Stardom</h2><div class="subtitle">The story of Amirali Kalantari</div>
+  <div class="story"><p>“From the very first day, I believed that a player who was made for a club would eventually find his place there.”</p>
+  <p>When Blackridge was looking to strengthen its squad, the club's management hesitated over signing Amirali Kalantari. Parham Chaman Ara cast the deciding vote in favor, and the club moved ahead with the signing.</p>
+  <p>The beginning was far from easy. The coach gave him few opportunities in training, so Amirali had to train alone. After a long wait, his chance finally came: just ten minutes, with Blackridge trailing 3–2.</p>
+  <p>He made those minutes count, scoring twice. He also recorded two successful shots, eight key passes and nine successful ball recoveries. Ten minutes were enough to change the way people saw him.</p>
+  <div class="stats"><div class="stat"><b>2</b><span>Goals</span></div><div class="stat"><b>8</b><span>Key passes</span></div><div class="stat"><b>9</b><span>Recoveries</span></div><div class="stat"><b>10′</b><span>First chance</span></div></div>
+  <p>He was the first player to wear Blackridge's number 14 shirt. Despite doubts about his earlier spell in Iran's lower leagues, the club wanted to bring him into its first team in Spain's top division.</p>
+  <p>He delivered a remarkable performance in his first match and became one of the key players under Carlo Ancelotti, Blackridge's manager. He grew into the team's creative engine, capable of scoring from outside the box and from remarkable distances.</p>
+  <p>His powerful long-range strikes brought Cristiano Ronaldo to mind. In time, the club's number 10 shirt and the national team's number 10 shirt were given to him. At first, he felt unworthy of the number, but eventually he wore it with pride.</p>
+  <p>Repeated Champions League triumphs and a World Cup appearance became part of his remarkable journey. Amirali Kalantari went from a player few believed in to one of Blackridge's legends.</p>
+  <div class="quote">“Some players play to win; others play to make history.”</div><p><b>Amirali Kalantari — a legend Blackridge will never forget.</b></p></div>`
+ },
+ ep2:{
+  fa:`<div class="kicker">فصل اول • قسمت دوم</div><h2>عشق و پیروزی</h2><div class="subtitle">داستان عباس نیکمنش؛ مرد شماره یک بلک‌ریج</div>
+  <div class="story">
+   <p>وقتی بلک‌ریج اف‌سی تأسیس شد، مدیران باشگاه به دنبال دروازه‌بانی بودند که بتوانند در حساس‌ترین لحظات به او اعتماد کنند. نام‌هایی مانند تیبو کورتوا و جانلوئیجی بوفون در میان گزینه‌ها مطرح بودند.</p>
+   <p>اما در نهایت، عباس نیکمنش به این تیم پیوست؛ دروازه‌بانی که حدود بیست سال پیش از نساجی بابل پیشنهاد بازی دریافت کرده بود، اما آن پیشنهاد را نپذیرفته بود. حالا او دروازه‌بان شماره یک بلک‌ریج بود.</p>
+   <p>او در تمام نود دقیقه و در لحظاتی که تیم به او نیاز داشت، درون دروازه می‌ایستاد. سیوهای تماشایی، پاس‌های کلیدی و شروع مجددهای بلندش نشان می‌داد که بلک‌ریج انتخاب درستی کرده است.</p>
+   <p>عباس فقط یک دروازه‌بان نبود؛ گاهی مانند یک مدافع جلو می‌آمد و توپ را از بازیکنان حریف می‌گرفت. واکنش‌های درخشانش به یکی از ویژگی‌های جدایی‌ناپذیر بازی او تبدیل شده بود.</p>
+   <div class="stats"><div class="stat"><b>1</b><span>جام جهانی</span></div><div class="stat"><b>2</b><span>دستکش طلای جام جهانی</span></div><div class="stat"><b>7×</b><span>بهترین دروازه‌بان جهان</span></div><div class="stat"><b>01</b><span>شماره پیراهن</span></div></div>
+   <p>او با یک قهرمانی جام جهانی، دو دستکش طلای جام جهانی و هفت عنوان بهترین دروازه‌بان جهان، به یکی از بزرگ‌ترین امیدهای بلک‌ریج تبدیل شد.</p>
+   <p>اما روزی تصمیم گرفت از تیم ملی خداحافظی کند. دوران ملی او به پایان رسید، ولی مسیرش در فوتبال باشگاهی ادامه پیدا کرد. او همچنان پیراهن شماره یک بلک‌ریج را می‌پوشید.</p>
+   <div class="quote">«تیمی که روزی آرزوی من برای بازی در آن بود، حالا فراتر از رؤیاهایم رفته است. من امروز در بلک‌ریج اف‌سی بازی می‌کنم و همچنان شماره یک را می‌پوشم. از کسانی که به من اعتماد کردند، ممنونم.»</div>
+   <p><b>عباس نیکمنش؛ نگهبان رؤیای بلک‌ریج.</b></p></div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 02</div><h2>Love and Victory</h2><div class="subtitle">The story of Abbas Nikmanesh — Blackridge's number one</div>
+  <div class="story"><p>When Blackridge FC was founded, the club's management wanted a goalkeeper they could trust in the most decisive moments. Names such as Thibaut Courtois and Gianluigi Buffon were among the possibilities.</p>
+  <p>But in the end, Abbas Nikmanesh joined the team. Around twenty years earlier, he had received an offer to play for Nassaji Babol, but had turned it down. Now, he was Blackridge's number one.</p>
+  <p>He stood between the posts for the full ninety minutes, ready whenever the team needed him. Spectacular saves, key passes and long distribution showed the club had made the right choice.</p>
+  <p>Abbas was more than a goalkeeper. At times, he came off his line like an extra defender, winning the ball from opposing players. His extraordinary reflexes became a defining part of his game.</p>
+  <div class="stats"><div class="stat"><b>1</b><span>World Cup</span></div><div class="stat"><b>2</b><span>World Cup Golden Gloves</span></div><div class="stat"><b>7×</b><span>World's Best Goalkeeper</span></div><div class="stat"><b>01</b><span>Shirt number</span></div></div>
+  <p>With one World Cup title, two World Cup Golden Gloves and seven World's Best Goalkeeper awards, he became one of Blackridge's greatest hopes.</p>
+  <p>Then came the day he decided to retire from international football. His national-team career had ended, but his club journey continued. He still wore Blackridge's number one shirt.</p>
+  <div class="quote">“The team I once dreamed of playing for has become more than I ever imagined. Today I play for Blackridge FC, and I still wear number one. I am grateful to everyone who believed in me.”</div>
+  <p><b>Abbas Nikmanesh — guardian of Blackridge's dream.</b></p></div>`
+ },
+ ep3:{
+  fa:`<div class="kicker">فصل اول • قسمت سوم</div><h2>ریسک و خطر</h2><div class="subtitle">داستان مانی بیژنی؛ مدافع شماره ۴</div><div class="story">
+  <p>وقتی شماره ۴ را به مانی دادیم، امیدوار بودیم داستانش شبیه آن شماره ۴ معروفی نباشد که در هر ال‌کلاسیکو اخراج می‌شد! شوخی کنار، مانی قرار بود قلب خط دفاع بلک‌ریج باشد.</p>
+  <p>مانی یک مدافع میانی بود. در کودکی، بعضی‌ها با دیدنش تصورهای نادرستی درباره‌اش می‌کردند؛ اما ورزش منظم، تغذیه مناسب و استراحت کافی، مسیر زندگی و ظاهر ورزشی او را تغییر داد. او با تلاش خودش به بازیکنی آماده و جدی تبدیل شد.</p>
+  <p>در تاریخ ۲۶ ژانویه ۲۰۲۶، مانی با پیراهن شماره ۴ به تیم پیوست. در نخستین حضورش، آخرین مدافع تیم بود. اهل ریسک بود، جلو می‌رفت و برای متوقف کردن حریف تصمیم‌های جسورانه می‌گرفت؛ اما با وجود این ریسک‌ها، اشتباه نمی‌کرد.</p>
+  <p>یک بار حریف با سه بازیکن در برابر یک مدافع وارد محوطه جریمه شد. شرایط خطرناک به نظر می‌رسید، اما مانی با یک تکل به‌موقع موقعیت را جمع کرد و اجازه نداد حمله به گل تبدیل شود.</p>
+  <p>او بازیکنی جنگنده و سرسخت بود، اما هیچ‌وقت زورش را به بازیکن جوان‌تر یا ضعیف‌تر از خودش نشان نمی‌داد. با گذشت زمان به یکی از امیدهای اصلی خط دفاع تبدیل شد. هر وقت تیم به یک ضربه سر نیاز داشت، مانی جلو می‌رفت؛ گاهی گل می‌زد و گاهی با همان ضربه، تیم را از یک موقعیت دشوار نجات می‌داد.</p>
+  <p>یکی از صحنه‌هایی که هنوز در خاطرم مانده، بازی مقابل رم است. امیرعلی کلانتری از روی نقطه کرنر توپ را ارسال کرد. هیچ‌کس فکر نمی‌کرد آن توپ به گل تبدیل شود؛ اما مانی ناگهان از جایی درون محوطه پرید و با ضربه سر توپ را از بین پاهای دروازه‌بان عبور داد و گل کرد.</p>
+  <p>بعد از گل، وقتی از او درباره آن حرکت پرسیدیم، خیلی ساده گفت: «کار عادی کردم».</p>
+  <p>مانی بیژنی مدافعی خطرپذیر و گاهی غیرقابل‌پیش‌بینی بود؛ بازیکنی که ریسک می‌کرد، اما حضورش برای بلک‌ریج حیاتی بود.</p><p><b>مانی بیژنی؛ شماره ۴، مدافع جسور بلک‌ریج.</b></p></div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 03</div><h2>Risk and Danger</h2><div class="subtitle">The story of Mani Bijeni — No. 4</div><div class="story">
+  <p>When we gave Mani the number 4 shirt, we hoped his story would not resemble that other famous number 4 who seemed to get sent off in every El Clásico! Jokes aside, Mani was meant to become the heart of Blackridge's defence.</p>
+  <p>Mani was a centre-back. As a child, people sometimes made unfair assumptions about him based on his appearance. Regular sport, suitable nutrition and proper rest changed his path. Through his own effort, he became a fit and committed footballer.</p>
+  <p>On 26 January 2026, Mani joined the team wearing number 4. In his first appearance, he played as the last defender. He took risks, stepped forward and made brave decisions to stop opponents — yet he did not make mistakes.</p>
+  <p>On one occasion, three opponents entered the penalty area against a single defender. The situation looked dangerous, but Mani timed his tackle perfectly, dealt with the threat and prevented the attack from becoming a goal.</p>
+  <p>He was combative and tough, but he never used his strength against anyone younger or weaker than himself. In time, he became one of the defence's greatest hopes. Whenever the team needed a header, Mani went forward: sometimes he scored, and sometimes that header rescued the team from trouble.</p>
+  <p>One moment I still remember came against Roma. Amirali Kalantari delivered a corner. Nobody expected it to become a goal, but Mani suddenly rose from somewhere inside the box and headed the ball through the goalkeeper's legs.</p>
+  <p>When we asked him about it afterwards, he simply said: “Just a normal thing.”</p>
+  <p>Mani Bijeni was a daring, sometimes unpredictable defender — a player who took risks, but whose presence was vital to Blackridge.</p><p><b>Mani Bijeni — number 4, Blackridge's fearless defender.</b></p></div>`
+ },
+ ep4:{
+  fa:`<div class="kicker">فصل اول • قسمت چهارم</div><h2>زوج میانی قدرت</h2><div class="subtitle">داستان حسین حسینی • شماره ۳</div><div class="story">
+  <p>ماجرای این زوج از یک پیشنهاد ساده شروع شد. مانی بیژنی پیشنهاد داد حسین حسینی را به تیم بیاوریم تا در خط دفاع کنار هم بازی کنند. حرف مانی کوتاه بود: «حسین بازیکن خوبیه».</p>
+  <p>حسین فقط یک مدافع خوب نبود؛ او یک مجموعه کامل از توانایی‌ها بود. ضربه‌های کرنر، ضربات آزاد و مهارت‌های مختلف دیگر، او را به بازیکنی فراتر از یک مدافع معمولی تبدیل می‌کرد.</p>
+  <p>اما مهم‌تر از همه، اعتمادی بود که در کنار مانی در خط دفاع شکل گرفت. حسین می‌دانست اگر توپ از مانی عبور کند، قرار نیست به‌راحتی از او هم عبور کند. این اعتماد دوطرفه، کنار هم قرار گرفتنشان را به نقطه قوت بلک‌ریج تبدیل کرد.</p>
+  <p>من خودم وینگر چپ بازی می‌کنم و بعضی وقت‌ها وقتی مهاجم پشت سرم بود، در نوک حمله قرار می‌گرفتم. ترکیب من با حسین جواب می‌داد؛ البته یک مشکل کوچک هم داشتیم! حسین عاشق شوت زدن بود و من عاشق گل زدن.</p>
+  <p>من از او پاس می‌خواستم، اما حسین گاهی پاس نمی‌داد و ناگهان از وسط زمین شوت می‌زد. یک بار هم مانی توپ را نزدیک محوطه خودمان به حسین پاس داد و حسین از همان‌جا تصمیم گرفت شوت بزند! با این حال، وقتی کنار هم بازی می‌کردیم، ترکیب خوبی بودیم؛ زوج خوبی بودند.</p>
+  <p>حریف‌ها می‌دانستند عبور از این دو نفر کار ساده‌ای نیست. خیلی از تیم‌ها آرزو داشتند فقط از این زوج دفاعی عبور کنند تا شاید فرصتی برای زدن یک شوت به سمت دروازه پیدا کنند.</p>
+  <p><b>حسین حسینی و مانی بیژنی؛ زوجی که قدرتش از اعتماد متقابل می‌آمد.</b></p></div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 04</div><h2>The Powerful Defensive Pair</h2><div class="subtitle">The story of Hossein Hosseini • Number 3</div><div class="story">
+  <p>The story of this partnership began with a simple suggestion. Mani Bijeni recommended bringing Hossein Hosseini to the club so they could play together in defence. Mani's words were brief: “Hossein is a good player.”</p>
+  <p>Hossein was more than a good defender; he was a complete package. His ability at corners, free kicks and many other aspects of the game made him much more than an ordinary defender.</p>
+  <p>Most important, though, was the trust that developed beside Mani in the back line. Hossein knew that if the ball got past Mani, it would not easily get past him. That mutual trust turned their partnership into one of Blackridge's strengths.</p>
+  <p>I usually play as a left winger, and sometimes moved to centre-forward when the striker played behind me. My combination with Hossein worked well — although we had one little problem! Hossein loved shooting, while I loved scoring.</p>
+  <p>I would ask him for a pass, but sometimes Hossein would keep the ball and suddenly shoot from the middle of the pitch. Once, Mani passed to Hossein near our own penalty area, and Hossein decided to shoot from there! Still, when we played together, it worked. They were a good pair.</p>
+  <p>Opponents knew that getting past those two was no easy task. Many teams wished they could get through the defensive pair just to earn a chance to take a shot at goal.</p>
+  <p><b>Hossein Hosseini and Mani Bijeni — a partnership built on mutual trust.</b></p></div>`
+ }
+ ,
+ ep5:{
+  fa:`<div class="kicker">فصل اول • قسمت پنجم</div><h2>فراتر از انتظار</h2><div class="subtitle">داستان سوران امینی‌فر • شماره ۹</div><div class="story">
+   <p>در سال‌های اولی که بلک‌ریج اف‌سی تأسیس شد، سوران امینی‌فر یک دفاع چپ تهاجمی بود؛ یعنی دومین انتخاب کارلو آنچلوتی برای بازی دادن در پست دفاع چپ.</p>
+   <p>اما بعد از مصدومیتی که در یک بازی مهم مقابل تیم نیوکاسل داشت، سوران مجبور شد آن پست را کنار بگذارد. به تمریناتش ادامه داد، بدنش را ترمیم کرد و در پست مهاجم نوک به بازی کردن ادامه داد.</p>
+   <p>همه می‌گفتند کسی که دفاع چپ تهاجمی بوده، عمراً بتواند در پست مهاجم نوک بازی کند. اما سوران در دهم دسامبر ۲۰۲۹ با شماره ۹ به نوک حمله تیم بلک‌ریج پیوست.</p>
+   <p>در بازی مهم لیگ قهرمانان مقابل اتلتیکو مادرید، سوران به‌عنوان بازیکن تعویضی وارد بازی شد. توپ به او رسید و تبدیل به گل شد. همین بازی، بازی بعدی، دوباره؛ بازی سوم، دوباره. این روند ادامه پیدا می‌کرد تا اینکه او به ماشین گلزنی تیم بلک‌ریج تبدیل شد.</p>
+   <p>اما مصدومیت در نوزدهم فوریه ۲۰۳۰، پس از خطایی که بازیکن بایرن روی او انجام داد، باعث شد پایش آسیب ببیند. دکترها می‌گفتند دیگر امکان بازی در تیم را ندارد و باید فوتبال را کنار بگذارد و با آن خداحافظی کند.</p>
+   <p>اما سوران ادامه داد. با فیزیوتراپی خودش را ترمیم کرد، تمریناتش را سخت انجام داد و دوباره به تیم برگشت.</p>
+   <p>همچنان میراث او یادگار تیم مانده و او به گلزنی قهار در تیم تبدیل شده است. هر وقت توپ به او می‌رسد، بازیکنان دیگر مطمئن‌اند که دروازه‌بان نمی‌تواند جلوی شوت‌های سوران را بگیرد و او گل می‌زند.</p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 05</div><h2>Beyond Expectations</h2><div class="subtitle">The story of Souran Amini-Far • Number 9</div><div class="story">
+   <p>In the early years after Blackridge FC was founded, Souran Amini-Far was an attacking left-back — Carlo Ancelotti's second choice for the left-back position.</p>
+   <p>But after an injury in an important match against Newcastle, Souran had to leave that position behind. He continued training, worked to restore his body, and continued playing as a centre-forward.</p>
+   <p>Everyone said that someone who had been an attacking left-back could never play as a centre-forward. But on 10 December 2029, Souran joined the front line of Blackridge with the number 9 shirt.</p>
+   <p>In an important Champions League match against Atlético Madrid, Souran came on as a substitute. The ball reached him and became a goal. The same match, the next match, again; the third match, again. This continued until he had become Blackridge's goal-scoring machine.</p>
+   <p>But an injury on 19 February 2030, after a foul by a Bayern player, damaged his leg. The doctors said he could no longer play for the team and would have to leave football and say goodbye to it.</p>
+   <p>But Souran continued. He recovered through physiotherapy, trained hard, and returned to the team.</p>
+   <p>His legacy remains with the club, and he became a prolific scorer for the team. Whenever the ball reaches him, the other players are sure that the goalkeeper cannot stop Souran's shots and that he will score.</p>
+  </div>`
+ },
+ ep6:{
+  fa:`<div class="kicker">فصل اول • قسمت ششم</div><h2>از سایه تا افتخار</h2><div class="subtitle">داستان امیر ثاقب (امیرو) • شماره ۸</div><div class="story">
+   <div class="quote">«ما باهم تصمیم گرفتیم.»</div>
+   <p>جمله‌ای که پرهام چمن‌آرا گفت. پرهام چمن‌آرا و امیر ثاقب تصمیمی گرفتند که می‌گفتند از دست دو جوان برنمی‌آید؛ اما آن‌ها غیرممکن‌ها را ممکن کردند و تیمی را تأسیس کردند که فکر می‌کردند هیچ‌وقت بالا نمی‌آید. و اولین بازیکن آن تیم او بود: امیر ثاقب.</p>
+   <p>او استعدادی فراطبیعی داشت و غیرممکن‌ها را در زمین فوتبال ممکن می‌کرد. پاس‌هایی می‌داد و موقعیت‌هایی خلق می‌کرد که هیچ بازیکنی نمی‌توانست خلق کند. آن دو به زوج گلزنی تبدیل شده بودند: امیر پاس می‌داد و پرهام گل می‌زد.</p>
+   <p>در ابتدا امیر در تیم شماره ۶ را بر تن داشت، اما به نشانه احترام و خوش‌قلبی شماره شش را به محمد چمن‌آرا تقدیم کرد و خودش شماره ۸ را بر تن کرد؛ شماره‌ای که مهندسان فوتبال می‌پوشیدند.</p>
+   <p>امیر می‌گوید:</p>
+   <div class="quote">«خب، به نشانه احترام، محمد چمن‌آرا بزرگ من بود. به همین دلیل شماره ۶ رو بهش دادم و گفتم مهم نیست؛ من شاید ۶ رو دوست داشته باشم، اما شماره‌ها بازی منو بهتر نمی‌کنن، خودم می‌کنم.»</div>
+   <p>بازیکنی که از سایه‌ها به افتخارات بزرگ رسید.</p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 06</div><h2>From Shadows to Glory</h2><div class="subtitle">The story of Amir Saqeb (Amiro) • Number 8</div><div class="story">
+   <div class="quote">“We decided together.”</div>
+   <p>A sentence spoken by Parham Chaman Ara. Parham Chaman Ara and Amir Saqeb made a decision that people said was beyond what two young men could achieve. But they made the impossible possible and founded a team that many thought would never rise. And its very first player was him: Amir Saqeb.</p>
+   <p>He had supernatural talent and made the impossible possible on the football pitch. He played passes and created chances that no other player could create. The two had become a goal-scoring partnership: Amir passed, and Parham scored.</p>
+   <p>At first, Amir wore number 6 for the team. But as a sign of respect and kindness, he gave number six to Mohammad Chaman Ara and wore number 8 himself — the number worn by the engineers of football.</p>
+   <p>Amir says:</p>
+   <div class="quote">“Well, out of respect, Mohammad Chaman Ara was my senior. That's why I gave him number 6 and said it didn't matter. I might like number 6, but numbers don't make my game better — I do.”</div>
+   <p>A player who came from the shadows to great honours.</p>
+  </div>`
+ },
+ ep7:{
+  fa:`<div class="kicker">فصل اول • قسمت هفتم</div><h2>محمد، کدام محمد؟</h2><div class="subtitle">داستان محمد چمن‌آرا • شماره ۶</div><div class="story">
+   <div class="quote">«محمد، کدوم محمد؟»</div>
+   <p>محمد چمن‌آرا هافبک مهاجم، گاهی مدافع و همه‌چیزتمام بود.</p>
+   <p>انگار یک پکیج کامل خریده بودیم. بازیکنی که حرکت‌هایش مغز از سرت می‌پراند؛ یک لحظه اینجا بود و بعد می‌دیدی در محوطه دارد تکل می‌زند و توپ می‌گیرد.</p>
+   <p>اصلاً چه ارز کنم؛ او فرازمینی بود. در همه نقاط زمین حضور داشت. خیلی‌ها هرکدام سبک خودشان را داشتند، اما او فقط این‌طرف و آن‌طرف می‌رفت و همه‌جا حاضر می‌شد.</p>
+   <p>یک بار از وسط زمین دریبل زد، تا محوطه جریمه حریف پیش رفت و شوت زد؛ اما توپ به تیرک خورد. واقعاً بازیکن عجیبی بود.</p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 07</div><h2>Mohammad, Which Mohammad?</h2><div class="subtitle">The story of Mohammad Chaman Ara • Number 6</div><div class="story">
+   <div class="quote">“Mohammad, which Mohammad?”</div>
+   <p>Mohammad Chaman Ara was an attacking midfielder, sometimes a defender, and an all-round player.</p>
+   <p>It was as if we had bought a complete package. His movements could blow your mind: one moment he was here, and the next you would see him making a tackle and winning the ball inside the penalty area.</p>
+   <p>What can I say? He was otherworldly. He was present all over the pitch. Many players each had their own style, but he simply moved from one side to another and appeared everywhere.</p>
+   <p>Once, he dribbled from the middle of the pitch, made it all the way to the opponents' penalty area and shot — but the ball hit the post. He really was an extraordinary player.</p>
+  </div>`,
+ ep8:{
+  fa:`<div class="kicker">فصل اول • قسمت هشتم</div><h2>دقیقه‌ی آخر</h2><div class="subtitle">داستان امیرحسین شعبانی‌زاده • شماره فعلی ۱۱</div><div class="story">
+   <p>او بازیکنی بود که از کودکی عاشق فوتبال بود؛ در مدرسه و در کوچه‌ها بازی می‌کرد، تا اینکه روزی خانواده‌اش او را در آکادمی بلک‌ریج ثبت‌نام کردند. استعداد خوب و فوق‌العاده‌اش خیلی زود دیده شد و تنها طی دو ماه به تیم اصلی پیوست.</p>
+   <p>در نخستین بازی‌اش برای تیم، در دقیقه ۲۳ به‌عنوان بازیکن تعویضی و با شماره ۱۹ وارد زمین شد. عملکردش در ابتدا متوسط بود؛ اما لحظه‌ی مهم هنوز از راه نرسیده بود.</p>
+   <p>در دقیقه ۶۷، توپ زیر پای امیرحسین آمد. موقعیت گل داشت، اما تصمیم گرفت کار دیگری انجام دهد: پاس داد و اولین پاس گلش را ثبت کرد.</p>
+   <p>چند دقیقه بعد، دوباره صاحب توپ شد. این بار توپ را از گوشه‌ی محوطه‌ی ۹ قدم به سمت سه‌کنج دروازه‌ی حریف فرستاد.</p>
+   <p><b>اولین شوت؛ اولین گل.</b></p>
+   <p>گلی که به یکی از زیباترین گل‌های تاریخ باشگاه تبدیل شد.</p>
+   <p>امیرحسین که در پست وینگر راست بازی می‌کند، اکنون شش سال است که در بلک‌ریج حضور دارد. شماره ۱۹، شماره‌ای بود که در نخستین بازی‌اش پوشید؛ شماره فعلی او در تیم ۱۱ است.</p>
+   <p>کارلو آنچلوتی درباره‌ی او می‌گوید:</p>
+   <div class="quote">«من به‌عنوان سرمربی این تیم عاشق این بازیکن بودم. چرا؟ چون استعداد عجیبی داشت و هنوز کسی روی دست این استعداد نیامده. امیرحسین هر وقت به‌عنوان بازیکن تعویضی وارد زمین شد، موفق به زدن گل شد. می‌توانم بگویم ما خیلی از بردهایمان را مدیون او هستیم.»</div>
+   <p><b>از کوچه تا گل‌های تعویضی؛ امیرحسین شعبانی‌زاده.</b></p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 08</div><h2>The Last Minute</h2><div class="subtitle">The story of Amirhossein Shabanizadeh • Current number 11</div><div class="story">
+   <p>He was a player who had loved football since childhood, playing at school and in the streets. One day, his family enrolled him in the Blackridge Academy. His remarkable talent was noticed quickly, and within just two months he had joined the first team.</p>
+   <p>In his first match for the team, he came on as a substitute in the 23rd minute, wearing number 19. His performance was average at first, but the important moment was still to come.</p>
+   <p>In the 67th minute, the ball came to Amirhossein. He had a chance to shoot, but chose another option: he passed the ball and recorded his first assist.</p>
+   <p>Only a few minutes later, he received the ball again. This time, from the corner of the nine-yard area, he sent it into the far top corner of the opponents’ goal.</p>
+   <p><b>His first shot; his first goal.</b></p>
+   <p>It became one of the most beautiful goals in the club’s history.</p>
+   <p>Amirhossein, who plays as a right winger, has now been at Blackridge for six years. Number 19 was the shirt he wore in his first appearance; his current number is 11.</p>
+   <p>Carlo Ancelotti says about him:</p>
+   <div class="quote">“As the manager of this team, I loved this player. Why? Because he had extraordinary talent, and no one has surpassed that talent yet. Whenever Amirhossein came on as a substitute, he managed to score during the game. I can say that we owe many of our victories to him.”</div>
+   <p><b>From the streets to goals off the bench — Amirhossein Shabanizadeh.</b></p>
+  </div>`
+ },
+ ep9:{
+  fa:`<div class="kicker">فصل اول • قسمت نهم</div><div class="memorial-number">𝟟</div><div class="memorial-note">محمد «دکتر» • شماره ۷ سابق بلک‌ریج</div><h2>ستاره‌ی خاموش</h2><div class="subtitle">THE SILENT STAR</div><div class="story memorial-story">
+   <div class="quote">«امروز همه جمع شدیم تا او با آرامش بخوابد؛ آرامشی که سال‌ها می‌خواست و حالا داردش.»</div>
+   <p>محمد دکتر بازیکنی بود که شماره‌ی ۷ با او معنا پیدا کرد. ضربه‌ها، حرکت‌ها، دریبل‌ها و پاس‌هایش؛ همه خاص بودند.</p>
+   <p>محمد بازیکنی بود که عاشق تیمش بود و به آن وفادار ماند. حتی امسال، پیش از آن اتفاق، قرار بود در یک بازی فقط شوت بزند؛ اما نشد...</p>
+   <p><b>هیچ‌وقت نشد.</b></p>
+   <p>محمد دکتر نمادی از یادبود، خاطره و فقدان بود؛ یادآور کسی که همیشه به دنبال بهتر شدن بود.</p>
+   <div class="quote">«باشد آسمانی پاک کنار نام تو، که امشب همه‌ی چشم‌ها به یاد توست.»</div>
+   <p>دکتر، از تو ممنونیم که با بودنت، تیم را جذاب کردی. اما تصادفی که جانت را در تاریخ ۲۹ نوامبر سال ۲۰۲۹ از ما گرفت، بخشیدنی نبود.</p>
+   <p><b>دکتر، روحت شاد و یادت گرامی.</b></p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 09</div><div class="memorial-number">𝟟</div><div class="memorial-note">MOHAMMAD “DOCTOR” • FORMER BLACKRIDGE NO. 7</div><h2>The Silent Star</h2><div class="subtitle">A TRIBUTE TO NUMBER SEVEN</div><div class="story memorial-story">
+   <div class="quote">“Today, we have all gathered so that he may rest in peace — the peace he had wanted for years, and now has.”</div>
+   <p>Mohammad “Doctor” was the player who gave meaning to the number 7. His shots, movements, dribbles and passes — every one of them was unique.</p>
+   <p>Mohammad loved his team and remained loyal to it. Even this year, before that incident, he was supposed to play a match in which he would only take shots. But it never happened...</p>
+   <p><b>It never happened.</b></p>
+   <p>Mohammad “Doctor” became a symbol of remembrance, memory and loss — a reminder of someone who was always striving to become better.</p>
+   <div class="quote">“May a clear sky rest beside your name, while tonight every eye remembers you.”</div>
+   <p>Doctor, thank you for making the team more special by being part of it. But the accident that took your life on 29 November 2029 is unforgivable.</p>
+   <p><b>Rest in peace, Doctor. Your memory will remain.</b></p>
+  </div>`
+ },
+ ep10:{
+  fa:`<div class="kicker">فصل اول • قسمت دهم • پایان فصل</div><div class="finale-banner"><strong>SEASON ONE FINALE</strong><span>پایان فصل اول BLACKRIDGE LEGACY</span></div><h2>اعتماد؛ قدرت؛ وفاداری</h2><div class="subtitle">داستان پرهام چمن‌آرا • HANDSOME PRINCE • شماره ۱۷</div><div class="story">
+   <p>بازیکنی که افتخارات زیادی برای باشگاه به ارمغان آورد.</p>
+   <p>پرهام چمن‌آرا، ملقب به پرنس خوشتیپ؛ بازیکنی که نماد ارتباط سه مفهوم اعتماد، قدرت و وفاداری بود.</p>
+   <p><b>وفاداری؛</b> وفادار به چیزی که از ابتدا متعلق به او نبود، اما بعدها به بخشی از وجودش تبدیل شد.</p>
+   <p><b>اعتماد؛</b> اعتماد به تمام آن بچه‌هایی که در تیم حضور داشتند.</p>
+   <p><b>ارتباط؛</b> ارتباط با تمام بازیکنان، حتی رقیبانشان.</p>
+   <p><b>قدرت؛</b> نه به معنای زور، ضربه یا دعوا؛ بلکه اقتداری که با آن بازوبند کاپیتانی در زمین داشت.</p>
+   <p>یک کاپیتان واقعی؛ یک رهبر.</p>
+   <p>این اسطوره همیشه می‌گفت: «من عاشق شماره ۱۷ هستم، اما نمی‌دانم چرا.» چون پیش از آن، هیچ آدم خاصی این شماره را نپوشیده بود.</p>
+   <p>تا اینکه روزی به آن پی برد: خودش به نماد شماره ۱۷ تبدیل شده بود.</p>
+   <p>نماد اعتماد.<br>نماد قدرت.<br>نماد کاپیتانی.<br>نماد وفاداری.<br>و نماد شماره ۱۷.</p>
+   <p>از آن روز، شماره ۱۷ نه‌تنها به نام و شماره‌ی یک اسطوره تبدیل شد، بلکه به انتخاب اول او بدل گشت.</p>
+   <div class="quote">«قدرت از همبستگی می‌آید.»<br><b>VIRTUS PER UNITATEM</b></div>
+   <p>او همیشه می‌گوید قدرت از همبستگی می‌آید؛ اما هیچ‌کس هیچ‌وقت ندید که او چگونه تنها با همین جمله، یک امپراتوری ساخت.</p>
+   <p><b>پرهام چمن‌آرا؛ پرنس خوشتیپ؛ شماره ۱۷؛ کاپیتان و نماد اعتماد، قدرت و وفاداری.</b></p>
+  </div>`,
+  en:`<div class="kicker">SEASON ONE • EPISODE 10 • SEASON FINALE</div><div class="finale-banner"><strong>SEASON ONE FINALE</strong><span>THE END OF BLACKRIDGE LEGACY — SEASON ONE</span></div><h2>Trust; Power; Loyalty</h2><div class="subtitle">The story of Parham Chaman Ara • HANDSOME PRINCE • Number 17</div><div class="story">
+   <p>A player who brought many honours to the club.</p>
+   <p>Parham Chaman Ara, known as Handsome Prince, was a player who embodied the connection between three ideas: trust, power and loyalty.</p>
+   <p><b>Loyalty;</b> loyalty to something that had not belonged to him at first, but eventually became part of who he was.</p>
+   <p><b>Trust;</b> the trust he placed in all the young players who were part of the team.</p>
+   <p><b>Connection;</b> a connection with every player, even their rivals.</p>
+   <p><b>Power;</b> not power through force, hitting or fighting, but the authority he carried on the pitch with the captain’s armband.</p>
+   <p>A true captain. A leader.</p>
+   <p>This legend always said, “I love number 17, but I don’t know why.” No particularly special person had worn that number before him.</p>
+   <p>Until one day, he understood: he himself had become the symbol of number 17.</p>
+   <p>A symbol of trust.<br>A symbol of power.<br>A symbol of captaincy.<br>A symbol of loyalty.<br>And a symbol of number 17.</p>
+   <p>From that day on, number 17 became not only the name and number of a legend, but also his first choice.</p>
+   <div class="quote"><b>VIRTUS PER UNITATEM</b></div>
+   <p>He always says that strength comes from unity. Yet no one ever saw how, with this very sentence alone, he built an empire.</p>
+   <p><b>Parham Chaman Ara — Handsome Prince — Number 17; captain and symbol of trust, power and loyalty.</b></p>
+  </div>`
+ }
+ }
+
+};
+let lang='fa';
+const players=[{"n": 1, "fa": "عباس نیکمنش", "en": "Abas Nikmanesh", "posfa": "دروازه‌بان", "posen": "Goalkeeper"}, {"n": 2, "fa": "حسن ثاقب", "en": "Hasan", "posfa": "مدافع راست", "posen": "Right Back"}, {"n": 3, "fa": "حسین حسینی", "en": "Hossein", "posfa": "مدافع میانی", "posen": "Centre Back"}, {"n": 4, "fa": "مانی بیژنی", "en": "Mani", "posfa": "مدافع میانی", "posen": "Centre Back"}, {"n": 5, "fa": "حسام کار اندیش", "en": "Hesam", "posfa": "هافبک میانی", "posen": "Central Midfielder"}, {"n": 6, "fa": "محمد چمن آرا", "en": "Mohammad Chaman Ara", "posfa": "هافبک میانی", "posen": "Central Midfielder"}, {"n": 7, "fa": "مجید یوسفیان", "en": "Majid", "posfa": "مهاجم نوک", "posen": "Centre Forward"}, {"n": 8, "fa": "امیرو", "en": "Amiro", "posfa": "هافبک هجومی", "posen": "Attacking Midfielder"}, {"n": 9, "fa": "سوران امینی فر", "en": "SOURAN", "posfa": "مهاجم نوک", "posen": "Centre Forward"}, {"n": 10, "fa": "امیرعلی کلانتری", "en": "Kalantary", "posfa": "هافبک هجومی", "posen": "Attacking Midfielder"}, {"n": 11, "fa": "امیر حسین شعبانی زاده", "en": "Amir hossein", "posfa": "وینگر راست", "posen": "Right Winger"}, {"n": 12, "fa": "طاها حسینی", "en": "TAHA", "posfa": "مدافع راست", "posen": "Right Back"}, {"n": 13, "fa": "علی ثاقب", "en": "Ali Saqheb", "posfa": "وینگر راست", "posen": "Right Winger"}, {"n": 14, "fa": "نیکان دلالت", "en": "NIKAN DELALAT", "posfa": "هافبک هجومی", "posen": "Attacking Midfielder"}, {"n": 15, "fa": "علی ابراهیمی", "en": "EBRAHIMI", "posfa": "هافبک میانی", "posen": "Central Midfielder"}, {"n": 16, "fa": "محمد زرین کمر", "en": "Zarin kamar", "posfa": "هافبک دفاعی", "posen": "Defensive Midfielder"}, {"n": 17, "fa": "پرنس خوشتیپ", "en": "Handsome Prince", "posfa": "وینگر چپ", "posen": "Left Winger"}, {"n": 18, "fa": "جواد طاهری", "en": "Javad", "posfa": "هافبک میانی", "posen": "Central Midfielder"}, {"n": 19, "fa": "مرتضی کاووسی", "en": "Morteza", "posfa": "دروازه‌بان", "posen": "Goalkeeper"}, {"n": 20, "fa": "ارشا محمدی", "en": "ARSHA", "posfa": "مهاجم نوک", "posen": "Centre Forward"}, {"n": 21, "fa": "ضبیح تبار", "en": "Zabih Tabar", "posfa": "وینگر راست", "posen": "Right Winger"}, {"n": 22, "fa": "مجتبی چمن آرا", "en": "Mojtaba", "posfa": "مهاجم سایه", "posen": "Second Striker"}, {"n": 23, "fa": "سامان جعفر زاده", "en": "SAMAN", "posfa": "دروازه‌بان", "posen": "Goalkeeper"}, {"n": 24, "fa": "هادی گنجی", "en": "Hadi Ganji", "posfa": "مدافع چپ", "posen": "Left Back"}, {"n": 25, "fa": "آرتا نیکمنش", "en": "ARTA NIKMANESH", "posfa": "مدافع چپ", "posen": "Left Back"}, {"n": 26, "fa": "رادین ابادیان", "en": "Radin", "posfa": "مدافع میانی", "posen": "Centre Back"}, {"n": 27, "fa": "عباس ثاقب", "en": "ABAS SAQHEB", "posfa": "مدافع میانی", "posen": "Centre Back"}, {"n": 28, "fa": "شنتیا پور علی", "en": "POUR ALI", "posfa": "وینگر چپ", "posen": "Left Winger"}, {"n": 29, "fa": "آریان انصاریان", "en": "Arian", "posfa": "دروازه‌بان", "posen": "Goalkeeper"}, {"n": 30, "fa": "رهام روح الهی", "en": "ROHAM", "posfa": "هافبک میانی", "posen": "Central Midfielder"}, {"n": 31, "fa": "سیروس میرزا آقا تبار", "en": "Mirzaaghtabar", "posfa": "مدافع راست", "posen": "Right Back"}, {"n": 32, "fa": "هیوا ثاقب", "en": "HIVA", "posfa": "مدافع میانی", "posen": "Centre Back"}, {"n": 33, "fa": "حسینعلی چمن ارا", "en": "Hoseinali Chamanara", "posfa": "وینگر چپ", "posen": "Left Winger"}, {"n": 34, "fa": "آراد درخشان", "en": "ARAD", "posfa": "مدافع میانی", "posen": "Centre Back"}];
+const $=s=>document.querySelector(s);
+function setLang(next){
+ lang=next; document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ document.body.dir=lang==='fa'?'rtl':'ltr';
+ $('#langBtn').textContent=lang==='fa'?'EN':'فا';
+ document.querySelectorAll('[data-fa][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});
+ renderPlayers();
+ $('#themeLabel').textContent=lang==='fa'?(document.body.classList.contains('dark')?'حالت روشن':'حالت تیره'):(document.body.classList.contains('dark')?'LIGHT MODE':'DARK MODE');
+ if($('#detailView').classList.contains('show') && window.currentStory) $('#detailContent').innerHTML=stories[window.currentStory][lang];
+}
+function showView(which){
+ $('#docsView').classList.toggle('hidden',which!=='docs');
+ $('#legendsView').classList.toggle('hidden',which!=='legends');
+ $('#championshipsView').classList.toggle('hidden',which!=='championships');
+ $('#detailView').classList.remove('show');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===which));
+}
+function openStory(id){
+ window.currentStory=id;
+ $('#docsView').classList.add('hidden');$('#legendsView').classList.add('hidden');$('#championshipsView').classList.add('hidden');
+ $('#detailContent').innerHTML=stories[id][lang];$('#detailView').classList.add('show');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openStory(b.dataset.open)));
+$('#backBtn').addEventListener('click',()=>{ $('#detailView').classList.remove('show');showView('docs');window.scrollTo({top:0,behavior:'smooth'});});
+function renderPlayers(){
+ const grid=$('#playersGrid');
+ grid.innerHTML=players.map(p=>`<article class="card player-card"><div class="art"><div class="number">${String(p.n).padStart(2,'0')}</div><div class="art-label"><span>BLACKRIDGE FC</span><span>LEGEND</span></div></div><div class="card-body"><div class="kicker">${p.en}</div><h3>${lang==='fa'?p.fa:p.en}</h3><p>${lang==='fa'?'بازیکن بلک‌ریج اف‌سی':'Blackridge FC player'}</p><div class="profile-meta"><span class="tag">#${p.n}</span><span class="tag">${lang==='fa'?p.posfa:p.posen}</span></div></div></article>`).join('');
+}
+renderPlayers();
+$('#langBtn').addEventListener('click',()=>setLang(lang==='fa'?'en':'fa'));
+$('#themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('dark');
+ $('#themeLabel').textContent=lang==='fa'?(document.body.classList.contains('dark')?'حالت روشن':'حالت تیره'):(document.body.classList.contains('dark')?'LIGHT MODE':'DARK MODE');
+});
+</script>
+</body>
+</html>
